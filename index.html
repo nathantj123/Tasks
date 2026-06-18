@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Retail Tasks</title>
+  <meta name="description" content="Private task manager for retail account teams — Walmart, Sam's Club, Target, Costco.">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Retail Tasks">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="scrim"></div>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar"><!-- rendered --></aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn topbar__menu" data-action="menu-toggle" aria-label="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+
+        <form id="quickadd-form" class="quickadd" autocomplete="off">
+          <span class="quickadd__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+          <input id="quickadd-input" class="quickadd__input" type="text"
+            placeholder="Add a task…  e.g.  Submit promo plan @walmart #promo p1 fri *weekly"
+            aria-label="Quick add task">
+          <button type="submit" class="btn btn--primary quickadd__btn">Add</button>
+        </form>
+
+        <div class="topbar__tools">
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+            <input id="search-input" type="search" placeholder="Search" aria-label="Search tasks">
+          </label>
+          <button class="icon-btn" data-action="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 109.8 9.8z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <section id="view" class="view"><!-- rendered --></section>
+    </main>
+  </div>
+
+  <nav id="bottomnav" class="bottomnav"><!-- rendered --></nav>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root"></div>
+  <input id="import-file" type="file" accept="application/json,.json" hidden>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
