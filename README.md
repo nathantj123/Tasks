@@ -34,10 +34,16 @@ Hosting is **free** on GitHub Pages.
 **Work the way you like**
 - **Quick‑add with natural language** (see syntax below).
 - **Kanban board** with drag‑and‑drop (To do → In progress → Done) and per‑account filter.
-- **Priorities** P1–P4, **tags**, **subtasks** with progress, and **notes**.
+- **Month calendar** view of everything due, with quick‑add on any day.
+- **Priorities** P1–P4, **tags**, **subtasks** with progress, **notes**, and **links/attachments** (deal sheets, portals, buyer contacts).
 - Full‑text **search**, and one‑tap filtering by tag.
 - **Light / dark / system** theme.
 - **Keyboard shortcuts**: `q` quick‑add · `n` new task · `/` search · `Esc` close.
+
+**Templates & cadences** — one‑click checklists tailored to retail workflows: New item setup, Promo/deal submission, Line review prep, Roadshow/demo, Quarterly business review, and a recurring weekly‑scorecard cadence. Pick an account and start date and it schedules the whole sequence.
+
+**Calendar & backup**
+- **Export to calendar (`.ics`)** — add your task due dates to Google Calendar or Apple Calendar so reminders hit your phone natively. Re‑export after changes to refresh.
 - **Backup & portability**: export/import JSON, export CSV.
 - Optional **due reminders** via browser notifications (while the app is open).
 
@@ -129,9 +135,11 @@ To regenerate the app icons: `python3 scripts/gen_icons.py`.
 ```
 index.html               app shell (static top bar, mount points)
 css/styles.css           all styling (light/dark, responsive)
-js/dates.js              date math (pure)
+js/dates.js              date math + calendar grid (pure)
 js/recur.js              recurrence logic (pure)
 js/nlp.js                natural-language quick-add parser (pure)
+js/ics.js                iCalendar (.ics) export (pure)
+js/templates.js          retail task templates & cadences (pure)
 js/store.js              state, localStorage persistence, CRUD, seeding
 js/views.js              HTML rendering (escaped)
 js/app.js                controller: routing, events, modal, import/export

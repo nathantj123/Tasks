@@ -100,6 +100,7 @@ function normalizeTask(t) {
     status: t.status in STATUSES ? t.status : 'todo',
     recurrence: t.recurrence || 'none',
     subtasks: Array.isArray(t.subtasks) ? t.subtasks : [],
+    links: Array.isArray(t.links) ? t.links : [],
     createdAt: t.createdAt || new Date().toISOString(),
     updatedAt: t.updatedAt || new Date().toISOString(),
     completedAt: t.completedAt || null,
@@ -147,6 +148,15 @@ export function addTask(partial) {
   db.tasks.push(task);
   emit();
   return task;
+}
+
+/** Add many tasks at once (e.g. from a template) with a single save/render. */
+export function addTasks(partials) {
+  const now = new Date().toISOString();
+  const created = partials.map((p) => normalizeTask({ ...p, id: uid(), createdAt: now, updatedAt: now }));
+  db.tasks.push(...created);
+  emit();
+  return created;
 }
 
 export function updateTask(id, patch) {

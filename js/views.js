@@ -5,11 +5,30 @@ import {
   PRIORITIES, STATUSES,
 } from './store.js';
 import { RECURRENCE } from './recur.js';
-import { todayStr, addDays, relativeDue, dueState, fromDateStr, weekdayLabel, shortDate } from './dates.js';
+import { TEMPLATES, getTemplate } from './templates.js';
+import { todayStr, addDays, relativeDue, dueState, fromDateStr, weekdayLabel, shortDate,
+  monthGrid, monthLabel, ymOf } from './dates.js';
 
 export function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+/** Only allow safe link schemes; bare domains get https://. Blocks javascript:/data:. */
+export function safeUrl(u) {
+  const s = String(u ?? '').trim();
+  if (!s) return '#';
+  if (/^(https?:|mailto:|tel:)/i.test(s)) return s;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(s)) return '#'; // unknown/unsafe scheme
+  return 'https://' + s;
+}
+
+function linkRows(links) {
+  if (!links || !links.length) return '<li class="sub-empty">No links yet.</li>';
+  return links.map((l) => `<li class="link-row" data-link="${esc(l.id)}">
+    <a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener noreferrer" class="link-row__a">${iconLink()}<span>${esc(l.label || l.url)}</span></a>
+    <button type="button" class="icon-btn icon-btn--sm danger" data-action="del-link">${iconTrash()}</button>
+  </li>`).join('');
 }
 
 // ---------- small components ----------
@@ -49,6 +68,11 @@ function subtaskProgress(task) {
   return `<span class="badge" title="Subtasks">${iconCheck()} ${done}/${subs.length}</span>`;
 }
 
+function linkBadge(task) {
+  const n = (task.links || []).length;
+  return n ? `<span class="badge" title="${n} link${n > 1 ? 's' : ''}">${iconLink()} ${n}</span>` : '';
+}
+
 // ---------- task card ----------
 export function taskCard(task, today = todayStr(), { board = false } = {}) {
   const done = task.status === 'done';
@@ -72,6 +96,7 @@ export function taskCard(task, today = todayStr(), { board = false } = {}) {
         ${statusBadge}
         ${recurBadge(task)}
         ${subtaskProgress(task)}
+        ${linkBadge(task)}
         ${catLine}
         ${tagChips(task.tags)}
       </div>
@@ -110,6 +135,8 @@ export function renderMain(ctx) {
     case 'all': return renderList(ctx, 'All tasks', activeTasks().slice().sort(smartSort));
     case 'completed': return renderCompleted(ctx);
     case 'board': return renderBoard(ctx);
+    case 'calendar': return renderCalendar(ctx);
+    case 'templates': return renderTemplates(ctx);
     case 'account': return renderAccount(ctx, arg);
     case 'category': return renderList(ctx, decodeURIComponent(arg || ''), activeTasks().filter((t) => t.category === decodeURIComponent(arg || '')).sort(smartSort));
     case 'tag': return renderList(ctx, `#${decodeURIComponent(arg || '')}`, activeTasks().filter((t) => (t.tags || []).includes(decodeURIComponent(arg || ''))).sort(smartSort));
@@ -220,6 +247,92 @@ function renderBoard(ctx) {
   return `<div class="view-head"><h1 class="view-title">Board</h1></div>${filterChips}${board}`;
 }
 
+// ---------- calendar ----------
+function renderCalendar(ctx) {
+  const today = ctx.today;
+  const ym = ctx.calMonth || ymOf(today);
+  const grid = monthGrid(ym);
+  const byDue = {};
+  for (const t of activeTasks()) if (t.due) (byDue[t.due] ||= []).push(t);
+  for (const k in byDue) byDue[k].sort(smartSort);
+
+  const dows = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const dayCell = (date) => {
+    const items = byDue[date] || [];
+    const cls = ['cal-cell'];
+    if (ymOf(date) !== ym) cls.push('cal-cell--out');
+    if (date === today) cls.push('cal-cell--today');
+    const chips = items.slice(0, 3).map((t) => {
+      const a = getAccount(t.accountId);
+      const c = a ? a.color : 'var(--text-mute)';
+      return `<button class="cal-chip prio-${t.priority}" data-action="edit" data-id="${esc(t.id)}" style="--c:${esc(c)}" title="${esc(t.title)}">
+        <span class="acct-dot" style="--c:${esc(c)}"></span><span class="cal-chip__t">${esc(t.title)}</span></button>`;
+    }).join('');
+    const more = items.length > 3 ? `<span class="cal-more">+${items.length - 3} more</span>` : '';
+    return `<div class="${cls.join(' ')}" data-action="new-on-day" data-date="${esc(date)}">
+      <div class="cal-daynum">${Number(date.slice(8, 10))}</div>
+      <div class="cal-chips">${chips}${more}</div>
+    </div>`;
+  };
+
+  const head = `<div class="view-head cal-head">
+    <h1 class="view-title">${esc(monthLabel(ym))}</h1>
+    <div class="cal-nav">
+      <button class="icon-btn" data-action="cal-prev" aria-label="Previous month">${iconChevL()}</button>
+      <button class="btn btn--ghost" data-action="cal-today">Today</button>
+      <button class="icon-btn" data-action="cal-next" aria-label="Next month">${iconChevR()}</button>
+    </div>
+  </div>`;
+  const cells = dows.map((d) => `<div class="cal-dow">${d}</div>`).join('') + grid.flat().map(dayCell).join('');
+  return head + `<div class="cal-grid">${cells}</div>`;
+}
+
+// ---------- templates ----------
+function renderTemplates(ctx) {
+  const icons = { box: iconBox(), tag: iconTag(), chart: iconChart(), star: iconStar(), repeat: iconRepeat() };
+  const cards = TEMPLATES.map((tpl) => `
+    <div class="tpl-card">
+      <div class="tpl-card__icon">${icons[tpl.icon] || iconLayers()}</div>
+      <div class="tpl-card__body">
+        <h3>${esc(tpl.name)}</h3>
+        <p>${esc(tpl.desc)}</p>
+        <span class="tpl-card__count">${tpl.tasks.length} task${tpl.tasks.length > 1 ? 's' : ''}${tpl.tasks.some((t) => t.recurrence) ? ' · recurring' : ''}</span>
+      </div>
+      <button class="btn btn--primary" data-action="use-template" data-tpl="${esc(tpl.id)}">Use</button>
+    </div>`).join('');
+  return viewHeader('Templates & cadences', TEMPLATES.length, 'One-click checklists and recurring routines for your accounts') +
+    `<div class="tpl-grid">${cards}</div>`;
+}
+
+export function templateApplyModalHTML(tpl, accounts, today) {
+  const opt = (val, label, sel) => `<option value="${esc(val)}" ${sel ? 'selected' : ''}>${esc(label)}</option>`;
+  const preview = tpl.tasks.map((t) => {
+    const when = t.offset === 0 ? 'Day 1' : `+${t.offset}d`;
+    return `<li><span class="tpl-prev-when">${esc(when)}</span> ${esc(t.title)}${t.recurrence ? ' <em>(repeats)</em>' : ''}</li>`;
+  }).join('');
+  return `<div class="modal" role="dialog" aria-modal="true" aria-label="Use template">
+    <header class="modal__head"><h2>Use: ${esc(tpl.name)}</h2>
+      <button class="icon-btn" data-action="modal-close" aria-label="Close">${iconX()}</button></header>
+    <div class="modal__body">
+      <input type="hidden" id="tpl-id" value="${esc(tpl.id)}">
+      <p class="view-sub">${esc(tpl.desc)} Adds ${tpl.tasks.length} task${tpl.tasks.length > 1 ? 's' : ''}, scheduled relative to the start date.</p>
+      <div class="form-grid">
+        <label class="field"><span class="field__label">Account</span>
+          <select class="input" id="tpl-account">${opt('', 'No account', true)}${accounts.map((a) => opt(a.id, a.name, false)).join('')}</select>
+        </label>
+        <label class="field"><span class="field__label">Start date</span>
+          <input class="input" type="date" id="tpl-anchor" value="${esc(today)}"></label>
+      </div>
+      <div class="field"><span class="field__label">Preview</span>
+        <ul class="tpl-preview">${preview}</ul></div>
+    </div>
+    <footer class="modal__foot"><div class="modal__foot-right">
+      <button class="btn btn--ghost" data-action="modal-close">Cancel</button>
+      <button class="btn btn--primary" data-action="apply-template">Add ${tpl.tasks.length} task${tpl.tasks.length > 1 ? 's' : ''}</button>
+    </div></footer>
+  </div>`;
+}
+
 // ---------- account ----------
 function renderAccount(ctx, id) {
   const a = getAccount(id);
@@ -309,7 +422,9 @@ export function renderSidebar(ctx) {
       ${link('upcoming', 'Upcoming', iconCal(), c.upcoming)}
       ${link('overdue', 'Overdue', iconAlert(), c.overdue)}
       ${link('all', 'All tasks', iconList(), c.all)}
+      ${link('calendar', 'Calendar', iconCal())}
       ${link('board', 'Board', iconBoard())}
+      ${link('templates', 'Templates', iconLayers())}
       ${link('completed', 'Completed', iconCheck(), null)}
     </nav>
     <div class="nav__section-title">Accounts</div>
@@ -419,6 +534,15 @@ export function taskModalHTML(task) {
           <input class="input" id="sub-input" placeholder="Add a subtask and press Enter">
         </div>
       </div>
+      <div class="field">
+        <span class="field__label">Links <small>(deal sheets, portals, contacts)</small></span>
+        <ul class="link-list">${linkRows(task.links)}</ul>
+        <div class="link-add">
+          <input class="input" id="link-label" placeholder="Label">
+          <input class="input" id="link-url" placeholder="https://… or mailto:buyer@…">
+          <button type="button" class="btn btn--ghost" data-action="add-link">Add</button>
+        </div>
+      </div>
     </form>
     <footer class="modal__foot">
       ${isNew ? '' : `<button class="btn btn--ghost danger" data-action="modal-delete">Delete</button>`}
@@ -468,9 +592,11 @@ export function settingsModalHTML() {
         <div class="help__actions">
           <button class="btn btn--ghost" data-action="export">Export backup (.json)</button>
           <button class="btn btn--ghost" data-action="export-csv">Export CSV</button>
+          <button class="btn btn--ghost" data-action="export-ics">Export calendar (.ics)</button>
           <button class="btn btn--ghost" data-action="import">Import…</button>
           <button class="btn btn--ghost" data-action="enable-notifs">Enable due reminders</button>
         </div>
+        <p class="help__meta">Add the <code>.ics</code> file to Google or Apple Calendar to see due dates there. Re-export after changes to refresh.</p>
         <div class="help__actions">
           <button class="btn btn--ghost danger" data-action="clear-samples">Clear sample data</button>
           <button class="btn btn--ghost danger" data-action="reset-all">Reset everything</button>
@@ -512,3 +638,10 @@ function iconPlus() { return svg('<path d="M12 5v14M5 12h14"/>'); }
 function iconX() { return svg('<path d="M6 6l12 12M18 6L6 18"/>'); }
 function iconInbox() { return svg('<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 2h6l1-2h5"/>'); }
 function iconLogo() { return svg('<rect x="3" y="3" width="18" height="18" rx="5" fill="currentColor" stroke="none"/><path d="M8 12.5l2.5 2.5 5-6" stroke="#fff" stroke-width="2.2"/>'); }
+function iconLink() { return svg('<path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/>'); }
+function iconChevL() { return svg('<path d="M15 6l-6 6 6 6"/>'); }
+function iconChevR() { return svg('<path d="M9 6l6 6-6 6"/>'); }
+function iconLayers() { return svg('<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>'); }
+function iconBox() { return svg('<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>'); }
+function iconTag() { return svg('<path d="M3 11l8-8 9 9-8 8z"/><circle cx="8" cy="8" r="1.4"/>'); }
+function iconChart() { return svg('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'); }

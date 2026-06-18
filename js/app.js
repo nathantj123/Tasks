@@ -1,12 +1,14 @@
 // app.js — controller: routing, rendering, events, modal, data I/O.
 import * as store from './store.js';
 import { parseQuickAdd } from './nlp.js';
-import { todayStr } from './dates.js';
+import { todayStr, ymOf, addMonthYM } from './dates.js';
+import { getTemplate, instantiateTemplate } from './templates.js';
+import { buildICS } from './ics.js';
 import {
-  renderMain, renderSidebar, renderBottomNav, taskModalHTML, settingsModalHTML, esc,
+  renderMain, renderSidebar, renderBottomNav, taskModalHTML, settingsModalHTML, templateApplyModalHTML,
 } from './views.js';
 
-const ctx = { route: ['dashboard'], search: '', boardFilter: '', today: todayStr() };
+const ctx = { route: ['dashboard'], search: '', boardFilter: '', today: todayStr(), calMonth: ymOf(todayStr()) };
 let modalDraft = null;     // task object being edited in the modal, or null
 let modalMode = null;      // 'task' | 'settings' | null
 let dragId = null;
@@ -79,12 +81,22 @@ function handleSearch(e) {
 
 // ---------------------------------------------------------------- modal
 function newDraft() {
-  return { id: '', title: '', notes: '', accountId: '', category: '', tags: [], priority: 4, due: '', status: 'todo', recurrence: 'none', subtasks: [] };
+  return { id: '', title: '', notes: '', accountId: '', category: '', tags: [], priority: 4, due: '', status: 'todo', recurrence: 'none', subtasks: [], links: [] };
 }
 function openTaskModal(task) {
   modalMode = 'task';
   modalDraft = task ? structuredClone(task) : newDraft();
   renderModal();
+}
+function openNewTaskOnDay(date) {
+  modalMode = 'task';
+  modalDraft = { ...newDraft(), due: date };
+  renderModal();
+}
+function openTemplateModal(tpl) {
+  modalMode = 'template';
+  $('#modal-root').innerHTML = `<div class="modal-overlay" data-overlay>${templateApplyModalHTML(tpl, store.getAccounts(), ctx.today)}</div>`;
+  document.body.classList.add('modal-open');
 }
 function openSettings() {
   modalMode = 'settings';
@@ -105,15 +117,18 @@ function closeModal() {
 function syncFormToDraft() {
   const f = $('#task-form');
   if (!f || !modalDraft) return;
-  modalDraft.title = f.title.value;
-  modalDraft.notes = f.notes.value;
-  modalDraft.accountId = f.accountId.value || null;
-  modalDraft.category = f.category.value.trim() || null;
-  modalDraft.priority = Number(f.priority.value) || 4;
-  modalDraft.due = f.due.value || null;
-  modalDraft.recurrence = f.recurrence.value;
-  modalDraft.status = f.status.value;
-  modalDraft.tags = f.tags.value.split(',').map((s) => s.trim().replace(/^#/, '').toLowerCase()).filter(Boolean);
+  // Access by [name=...] rather than f.fieldName: the latter collides with
+  // built-in element properties (e.g. f.title is the title attribute).
+  const g = (name) => f.querySelector(`[name="${name}"]`);
+  modalDraft.title = g('title').value;
+  modalDraft.notes = g('notes').value;
+  modalDraft.accountId = g('accountId').value || null;
+  modalDraft.category = g('category').value.trim() || null;
+  modalDraft.priority = Number(g('priority').value) || 4;
+  modalDraft.due = g('due').value || null;
+  modalDraft.recurrence = g('recurrence').value;
+  modalDraft.status = g('status').value;
+  modalDraft.tags = g('tags').value.split(',').map((s) => s.trim().replace(/^#/, '').toLowerCase()).filter(Boolean);
 }
 function saveModal() {
   syncFormToDraft();
@@ -148,6 +163,14 @@ function exportCSV() {
   }
   download(`retail-tasks-${ctx.today}.csv`, rows.join('\n'), 'text/csv');
   toast('CSV exported');
+}
+function exportICS() {
+  const ics = buildICS(store.getAllTasks(), {
+    accountName: (id) => store.getAccount(id)?.name || null,
+    calName: 'Retail Tasks',
+  });
+  download(`retail-tasks-${ctx.today}.ics`, ics, 'text/calendar');
+  toast('Calendar (.ics) exported');
 }
 function download(name, content, type) {
   const blob = new Blob([content], { type });
@@ -229,7 +252,24 @@ function onClick(e) {
     case 'focus-quickadd': $('#quickadd-input').focus(); window.scrollTo(0, 0); break;
     case 'export': exportJSON(); break;
     case 'export-csv': exportCSV(); break;
+    case 'export-ics': exportICS(); break;
     case 'import': importData(); break;
+    // calendar
+    case 'cal-prev': ctx.calMonth = addMonthYM(ctx.calMonth, -1); render(); break;
+    case 'cal-next': ctx.calMonth = addMonthYM(ctx.calMonth, 1); render(); break;
+    case 'cal-today': ctx.calMonth = ymOf(ctx.today); render(); break;
+    case 'new-on-day': openNewTaskOnDay(el.dataset.date); break;
+    // templates
+    case 'use-template': { const tpl = getTemplate(el.dataset.tpl); if (tpl) openTemplateModal(tpl); break; }
+    case 'apply-template': {
+      const tpl = getTemplate(document.querySelector('#tpl-id').value);
+      const accountId = document.querySelector('#tpl-account').value || null;
+      const anchor = document.querySelector('#tpl-anchor').value || ctx.today;
+      const created = store.addTasks(instantiateTemplate(tpl, { accountId, anchor }));
+      closeModal();
+      toast(`Added ${created.length} tasks`);
+      break;
+    }
     case 'open-settings': openSettings(); break;
     case 'enable-notifs': enableNotifs(); break;
     case 'set-theme': store.setSetting('theme', el.dataset.theme); applyTheme(); toast(`Theme: ${el.dataset.theme}`); break;
@@ -255,6 +295,23 @@ function onClick(e) {
     case 'modal-sub-del': {
       const sid = el.closest('[data-sub]').dataset.sub;
       modalDraft.subtasks = modalDraft.subtasks.filter((x) => x.id !== sid);
+      syncFormToDraft(); renderModal();
+      break;
+    }
+    case 'add-link': {
+      const label = document.querySelector('#link-label').value.trim();
+      const url = document.querySelector('#link-url').value.trim();
+      if (!url) { toast('Enter a URL'); break; }
+      syncFormToDraft();
+      modalDraft.links = modalDraft.links || [];
+      modalDraft.links.push({ id: 'lnk-' + Math.random().toString(36).slice(2, 8), label: label || url, url });
+      renderModal();
+      const li = document.querySelector('#link-label'); if (li) li.focus();
+      break;
+    }
+    case 'del-link': {
+      const lid = el.closest('[data-link]').dataset.link;
+      modalDraft.links = (modalDraft.links || []).filter((x) => x.id !== lid);
       syncFormToDraft(); renderModal();
       break;
     }
@@ -334,10 +391,12 @@ function init() {
   document.addEventListener('keydown', onKeydown);
   $('#scrim').addEventListener('click', () => document.body.classList.remove('nav-open'));
 
-  // modal: overlay click + subtask enter
+  // modal: overlay click + Enter handling
   $('#modal-root').addEventListener('click', (e) => { if (e.target.dataset.overlay !== undefined) closeModal(); });
+  $('#modal-root').addEventListener('submit', (e) => e.preventDefault()); // never reload on Enter
   $('#modal-root').addEventListener('keydown', (e) => {
-    if (e.target.id === 'sub-input' && e.key === 'Enter') {
+    if (e.key !== 'Enter') return;
+    if (e.target.id === 'sub-input') {
       e.preventDefault();
       const v = e.target.value.trim();
       if (v) {
@@ -346,6 +405,9 @@ function init() {
         renderModal();
         const si = $('#sub-input'); if (si) si.focus();
       }
+    } else if (e.target.id === 'link-url' || e.target.id === 'link-label') {
+      e.preventDefault();
+      document.querySelector('[data-action="add-link"]')?.click();
     }
   });
 

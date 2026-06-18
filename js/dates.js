@@ -104,3 +104,42 @@ export function dueState(s, today = todayStr()) {
   if (n <= 2) return 'soon';
   return 'later';
 }
+
+// ---- month / calendar helpers -------------------------------------------
+/** 'YYYY-MM' for a date string (defaults to today). */
+export function ymOf(s = todayStr()) { return s.slice(0, 7); }
+
+/** Shift a 'YYYY-MM' by n months. */
+export function addMonthYM(ym, n) {
+  const [y, m] = ym.split('-').map(Number);
+  const d = new Date(y, m - 1 + n, 1);
+  return toDateStr(d).slice(0, 7);
+}
+
+/** "June 2026" label for a 'YYYY-MM'. */
+export function monthLabel(ym) {
+  const [y, m] = ym.split('-').map(Number);
+  return new Date(y, m - 1, 1).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+}
+
+/**
+ * Monday-start calendar grid for a month: an array of weeks, each an array of
+ * 7 'YYYY-MM-DD' strings, including leading/trailing days from adjacent months.
+ * Trailing weeks fully outside the month are trimmed.
+ */
+export function monthGrid(ym) {
+  const [y, m] = ym.split('-').map(Number);
+  const startDow = (new Date(y, m - 1, 1).getDay() + 6) % 7; // Monday = 0
+  let cur = new Date(y, m - 1, 1 - startDow);
+  const weeks = [];
+  for (let w = 0; w < 6; w++) {
+    const week = [];
+    for (let d = 0; d < 7; d++) {
+      week.push(toDateStr(cur));
+      cur = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + 1);
+    }
+    weeks.push(week);
+  }
+  while (weeks.length > 4 && weeks[weeks.length - 1].every((s) => ymOf(s) !== ym)) weeks.pop();
+  return weeks;
+}
