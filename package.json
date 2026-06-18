@@ -1,0 +1,12 @@
+{
+  "name": "retail-task-manager",
+  "version": "1.0.0",
+  "description": "A local-first PWA task manager for managing retail accounts (Walmart, Sam's Club, Target, Costco) for a food company.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "serve": "node scripts/serve.mjs"
+  },
+  "license": "MIT"
+}
