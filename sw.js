@@ -1,6 +1,6 @@
 // sw.js — service worker for offline support. Paths are relative so the app
 // works whether served from a domain root or a GitHub Pages project subpath.
-const CACHE = 'retail-tasks-v2';
+const CACHE = 'retail-tasks-v3';
 const ASSETS = [
   './index.html',
   './css/styles.css',
@@ -12,6 +12,7 @@ const ASSETS = [
   './js/dates.js',
   './js/ics.js',
   './js/templates.js',
+  './js/sheet.js',
   './manifest.webmanifest',
   './icons/icon.svg',
   './icons/icon-192.png',

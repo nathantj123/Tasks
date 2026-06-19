@@ -4,9 +4,13 @@ import { parseQuickAdd } from './nlp.js';
 import { todayStr, ymOf, addMonthYM } from './dates.js';
 import { getTemplate, instantiateTemplate } from './templates.js';
 import { buildICS } from './ics.js';
+import { parseCSV, parseXLSX, mapRowsToTasks } from './sheet.js';
 import {
   renderMain, renderSidebar, renderBottomNav, taskModalHTML, settingsModalHTML, templateApplyModalHTML,
+  accountModalHTML, importPreviewModalHTML,
 } from './views.js';
+
+let pendingImport = null; // parsed { headers, rows } awaiting confirmation
 
 const ctx = { route: ['dashboard'], search: '', boardFilter: '', today: todayStr(), calMonth: ymOf(todayStr()) };
 let modalDraft = null;     // task object being edited in the modal, or null
@@ -97,6 +101,46 @@ function openTemplateModal(tpl) {
   modalMode = 'template';
   $('#modal-root').innerHTML = `<div class="modal-overlay" data-overlay>${templateApplyModalHTML(tpl, store.getAccounts(), ctx.today)}</div>`;
   document.body.classList.add('modal-open');
+}
+function openAccountModal(acc) {
+  modalMode = 'account';
+  const data = acc ? { ...acc, taskCount: store.getAllTasks().filter((t) => t.accountId === acc.id).length } : {};
+  $('#modal-root').innerHTML = `<div class="modal-overlay" data-overlay>${accountModalHTML(data)}</div>`;
+  document.body.classList.add('modal-open');
+  const n = $('#acc-name'); if (n) n.focus();
+}
+function openImportModal(parse) {
+  modalMode = 'import';
+  $('#modal-root').innerHTML = `<div class="modal-overlay" data-overlay>${importPreviewModalHTML(parse, store.getAccounts())}</div>`;
+  document.body.classList.add('modal-open');
+}
+async function handleSheetFile(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    const lower = file.name.toLowerCase();
+    if (lower.endsWith('.xlsx') || lower.endsWith('.xls')) {
+      pendingImport = await parseXLSX(await file.arrayBuffer());
+    } else {
+      pendingImport = parseCSV(await file.text());
+    }
+    if (!pendingImport.headers.length || !pendingImport.rows.length) { toast('No rows found in file'); return; }
+    openImportModal(pendingImport);
+  } catch (err) {
+    alert('Could not read that file: ' + err.message + '\n\nTip: in Excel use “Save As → CSV” if .xlsx import fails.');
+  } finally {
+    e.target.value = '';
+  }
+}
+function downloadTemplate() {
+  const csv = [
+    'Title,Account,Due,Priority,Category,Tags,Notes,Recurrence',
+    'Submit promo plan,Walmart,2026-07-01,1,Promo / Deal,promo|q3,Upload to portal,none',
+    'Pull weekly scorecard,Walmart,2026-06-22,3,Data / Scorecard,scorecard,,weekly',
+    'New item setup,Internal,2026-07-10,2,Item Setup / New Item,newitem,,none',
+  ].join('\n');
+  download('retail-tasks-import-template.csv', csv, 'text/csv');
+  toast('Template downloaded');
 }
 function openSettings() {
   modalMode = 'settings';
@@ -261,6 +305,47 @@ function onClick(e) {
     case 'new-on-day': openNewTaskOnDay(el.dataset.date); break;
     // templates
     case 'use-template': { const tpl = getTemplate(el.dataset.tpl); if (tpl) openTemplateModal(tpl); break; }
+    // accounts & categories
+    case 'add-account': openAccountModal(null); break;
+    case 'edit-account': openAccountModal(store.getAccount(id || el.dataset.id)); break;
+    case 'pick-color': { const c = $('#acc-color'); if (c) c.value = el.dataset.color; break; }
+    case 'save-account': {
+      const name = $('#acc-name').value.trim();
+      if (!name) { toast('Name is required'); break; }
+      const accId = $('#acc-id').value;
+      const patch = { name, color: $('#acc-color').value, aliases: $('#acc-aliases').value };
+      if (accId) { store.updateAccount(accId, patch); toast('Account updated'); }
+      else { store.addAccount(patch); toast('Account added'); }
+      closeModal();
+      break;
+    }
+    case 'delete-account': {
+      const accId = el.dataset.id;
+      const n = store.getAllTasks().filter((t) => t.accountId === accId).length;
+      if (confirm(`Delete this account?${n ? `\n\n${n} task(s) will move to “No account”.` : ''}`)) {
+        store.deleteAccount(accId);
+        closeModal();
+        if (ctx.route[0] === 'account') go('manage');
+        toast('Account removed');
+      }
+      break;
+    }
+    case 'add-category': { const v = prompt('New category name'); if (v) { store.addCategory(v); toast('Category added'); } break; }
+    case 'rename-category': { const v = prompt('Rename category', el.dataset.cat); if (v && v !== el.dataset.cat) { store.renameCategory(el.dataset.cat, v); toast('Category renamed'); } break; }
+    case 'delete-category': if (confirm(`Delete category “${el.dataset.cat}”? Tasks keep their current value.`)) { store.deleteCategory(el.dataset.cat); toast('Category deleted'); } break;
+    // spreadsheet import
+    case 'import-sheet': $('#sheet-file').click(); break;
+    case 'download-template': downloadTemplate(); break;
+    case 'import-confirm': {
+      const mode = $('#import-account').value;
+      const { tasks, skipped } = mapRowsToTasks(pendingImport, { accounts: store.getAccounts(), mode });
+      if (!tasks.length) { toast('No valid rows to import'); break; }
+      store.addTasks(tasks);
+      pendingImport = null;
+      closeModal();
+      toast(`Imported ${tasks.length} item${tasks.length > 1 ? 's' : ''}${skipped ? ` (skipped ${skipped})` : ''}`);
+      break;
+    }
     case 'apply-template': {
       const tpl = getTemplate(document.querySelector('#tpl-id').value);
       const accountId = document.querySelector('#tpl-account').value || null;
@@ -386,6 +471,7 @@ function init() {
   $('#quickadd-form').addEventListener('submit', handleQuickAdd);
   $('#search-input').addEventListener('input', handleSearch);
   $('#import-file').addEventListener('change', handleImportFile);
+  $('#sheet-file').addEventListener('change', handleSheetFile);
   document.addEventListener('click', onClick);
   document.addEventListener('click', onNavClick);
   document.addEventListener('keydown', onKeydown);

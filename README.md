@@ -19,6 +19,7 @@ Hosting is **free** on GitHub Pages.
 
 **Organize by account**
 - Pre‑loaded accounts: **Walmart, Sam's Club, Target, Costco** (color‑coded).
+- **Add your own accounts/topics** anytime — e.g. *Internal*, a distributor, or a new retailer — each with its own color and quick‑add aliases. Edit or remove any account (its tasks fall back to “No account”). Everything in the app is data‑driven, so new accounts flow through every view, filter, the calendar, board, and exports.
 - Per‑account view with open / overdue / due‑this‑week counts.
 - Retail‑flavored categories out of the box: Line Review, Promo / Deal, Item Setup,
   Forecast / Replenishment, Deductions / Chargebacks, Data / Scorecard, Buyer Meeting,
@@ -41,6 +42,8 @@ Hosting is **free** on GitHub Pages.
 - **Keyboard shortcuts**: `q` quick‑add · `n` new task · `/` search · `Esc` close.
 
 **Templates & cadences** — one‑click checklists tailored to retail workflows: New item setup, Promo/deal submission, Line review prep, Roadshow/demo, Quarterly business review, and a recurring weekly‑scorecard cadence. Pick an account and start date and it schedules the whole sequence.
+
+**Spreadsheet import (Excel & CSV)** — bulk‑load your item lists from **Manage → Import items**. Upload an `.xlsx` or `.csv` (one row per item); it auto‑detects columns (Title, Account, Due, Priority, Category, Tags, Notes, Recurrence, Link), lets you assign everything to an account (or read an *Account* column), shows a preview, then imports. A downloadable template is provided. The `.xlsx` reader is built‑in — no libraries, works offline, your file never leaves the device.
 
 **Calendar & backup**
 - **Export to calendar (`.ics`)** — add your task due dates to Google Calendar or Apple Calendar so reminders hit your phone natively. Re‑export after changes to refresh.
@@ -140,6 +143,7 @@ js/recur.js              recurrence logic (pure)
 js/nlp.js                natural-language quick-add parser (pure)
 js/ics.js                iCalendar (.ics) export (pure)
 js/templates.js          retail task templates & cadences (pure)
+js/sheet.js              CSV + .xlsx import, column mapping (pure, no deps)
 js/store.js              state, localStorage persistence, CRUD, seeding
 js/views.js              HTML rendering (escaped)
 js/app.js                controller: routing, events, modal, import/export

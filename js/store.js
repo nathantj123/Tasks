@@ -214,10 +214,75 @@ export function deleteSubtask(taskId, subId) {
 }
 
 // ---- accounts ------------------------------------------------------------
+const ACCOUNT_COLORS = ['#0071dc', '#0d9488', '#e11d48', '#6d28d9', '#ea580c', '#0891b2', '#16a34a', '#db2777', '#2563eb', '#ca8a04', '#9333ea', '#0ea5e9'];
+
+const slugify = (s) => String(s || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+function uniqueAccountId(name) {
+  const base = slugify(name) || 'account';
+  let id = base, i = 2;
+  while (getAccount(id)) id = `${base}-${i++}`;
+  return id;
+}
+const parseAliases = (a) =>
+  Array.isArray(a) ? a.map((x) => String(x).toLowerCase().trim()).filter(Boolean)
+    : String(a || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+
 export function upsertAccount(acc) {
   const existing = getAccount(acc.id);
   if (existing) Object.assign(existing, acc);
   else db.accounts.push({ aliases: [], ...acc, id: acc.id || uid() });
+  emit();
+}
+
+export function addAccount({ name, color, aliases } = {}) {
+  const clean = (name || '').trim();
+  if (!clean) return null;
+  const acc = {
+    id: uniqueAccountId(clean),
+    name: clean,
+    color: color || ACCOUNT_COLORS[db.accounts.length % ACCOUNT_COLORS.length],
+    aliases: parseAliases(aliases),
+  };
+  db.accounts.push(acc);
+  emit();
+  return acc;
+}
+
+export function updateAccount(id, { name, color, aliases } = {}) {
+  const a = getAccount(id);
+  if (!a) return null;
+  if (name != null && name.trim()) a.name = name.trim();
+  if (color) a.color = color;
+  if (aliases != null) a.aliases = parseAliases(aliases);
+  emit();
+  return a;
+}
+
+/** Remove an account; any tasks assigned to it fall back to "No account". Returns count moved. */
+export function deleteAccount(id) {
+  if (!getAccount(id)) return 0;
+  let moved = 0;
+  for (const t of db.tasks) if (t.accountId === id) { t.accountId = null; moved++; }
+  db.accounts = db.accounts.filter((x) => x.id !== id);
+  emit();
+  return moved;
+}
+
+// ---- categories ----------------------------------------------------------
+export function addCategory(name) {
+  const c = (name || '').trim();
+  if (c && !db.categories.includes(c)) { db.categories.push(c); emit(); }
+}
+export function renameCategory(oldName, newName) {
+  const nn = (newName || '').trim();
+  if (!nn) return;
+  const i = db.categories.indexOf(oldName);
+  if (i >= 0) db.categories[i] = nn;
+  for (const t of db.tasks) if (t.category === oldName) t.category = nn;
+  emit();
+}
+export function deleteCategory(name) {
+  db.categories = db.categories.filter((c) => c !== name);
   emit();
 }
 

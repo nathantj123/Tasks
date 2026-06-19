@@ -137,6 +137,7 @@ export function renderMain(ctx) {
     case 'board': return renderBoard(ctx);
     case 'calendar': return renderCalendar(ctx);
     case 'templates': return renderTemplates(ctx);
+    case 'manage': return renderManage(ctx);
     case 'account': return renderAccount(ctx, arg);
     case 'category': return renderList(ctx, decodeURIComponent(arg || ''), activeTasks().filter((t) => t.category === decodeURIComponent(arg || '')).sort(smartSort));
     case 'tag': return renderList(ctx, `#${decodeURIComponent(arg || '')}`, activeTasks().filter((t) => (t.tags || []).includes(decodeURIComponent(arg || ''))).sort(smartSort));
@@ -333,6 +334,105 @@ export function templateApplyModalHTML(tpl, accounts, today) {
   </div>`;
 }
 
+// ---------- manage accounts & categories ----------
+export const ACCOUNT_SWATCHES = ['#0071dc', '#0d9488', '#e11d48', '#6d28d9', '#ea580c', '#0891b2', '#16a34a', '#db2777', '#2563eb', '#ca8a04', '#9333ea', '#0ea5e9', '#64748b'];
+
+function renderManage(ctx) {
+  const accts = getAccounts();
+  const cats = getCategories();
+  const acctRows = accts.map((a) => {
+    const s = accountStats(a.id, ctx.today);
+    const al = (a.aliases || []).length ? ' · ' + a.aliases.map((x) => '@' + esc(x)).join(' ') : '';
+    return `<div class="manage-row">
+      <span class="acct-dot acct-dot--lg" style="--c:${esc(a.color)}"></span>
+      <div class="manage-row__main"><strong>${esc(a.name)}</strong>
+        <span class="manage-row__sub">@${esc(a.id)}${al} · ${s.open} open</span></div>
+      <button class="btn btn--ghost" data-action="edit-account" data-id="${esc(a.id)}">Edit</button>
+    </div>`;
+  }).join('');
+  const catRows = cats.map((c) => `<div class="manage-row">
+      <span class="manage-row__main">${esc(c)}</span>
+      <button class="icon-btn icon-btn--sm" data-action="rename-category" data-cat="${esc(c)}" title="Rename">${iconEdit()}</button>
+      <button class="icon-btn icon-btn--sm danger" data-action="delete-category" data-cat="${esc(c)}" title="Delete">${iconTrash()}</button>
+    </div>`).join('');
+
+  return `<div class="view-head"><h1 class="view-title">Manage</h1></div>
+    <section class="manage-card">
+      <div class="manage-card__head"><h2>Accounts &amp; topics</h2>
+        <button class="btn btn--primary" data-action="add-account">${iconPlus()} Add account</button></div>
+      <p class="view-sub">Add any account or topic — e.g. <em>Internal</em>, a distributor, or a new retailer. Aliases let you use <code>@shortcut</code> in quick-add.</p>
+      <div class="manage-list">${acctRows}</div>
+    </section>
+    <section class="manage-card">
+      <div class="manage-card__head"><h2>Import items</h2></div>
+      <p class="view-sub">Bulk-add your items from a spreadsheet — one row per item. Works with <strong>.xlsx</strong> and <strong>.csv</strong>. Assign them to an account on import.</p>
+      <div class="help__actions">
+        <button class="btn btn--primary" data-action="import-sheet">${iconUpload()} Upload spreadsheet</button>
+        <button class="btn btn--ghost" data-action="download-template">Download template</button>
+      </div>
+    </section>
+    <section class="manage-card">
+      <div class="manage-card__head"><h2>Categories</h2>
+        <button class="btn btn--ghost" data-action="add-category">${iconPlus()} Add</button></div>
+      <div class="manage-list">${catRows}</div>
+    </section>`;
+}
+
+export function accountModalHTML(acc) {
+  const isNew = !acc.id;
+  const count = acc.taskCount || 0;
+  const swatches = ACCOUNT_SWATCHES.map((c) => `<button type="button" class="swatch" data-action="pick-color" data-color="${c}" style="background:${c}" aria-label="${c}"></button>`).join('');
+  return `<div class="modal" role="dialog" aria-modal="true" aria-label="${isNew ? 'Add account' : 'Edit account'}">
+    <header class="modal__head"><h2>${isNew ? 'Add account / topic' : 'Edit account'}</h2>
+      <button class="icon-btn" data-action="modal-close" aria-label="Close">${iconX()}</button></header>
+    <div class="modal__body">
+      <input type="hidden" id="acc-id" value="${esc(acc.id || '')}">
+      <label class="field"><span class="field__label">Name</span>
+        <input class="input" id="acc-name" value="${esc(acc.name || '')}" placeholder="e.g. Internal, Kroger, Distributor" autofocus></label>
+      <div class="field"><span class="field__label">Color</span>
+        <div class="color-row"><input type="color" id="acc-color" value="${esc(acc.color || '#4f46e5')}">
+          <div class="swatches">${swatches}</div></div></div>
+      <label class="field"><span class="field__label">Quick-add aliases <small>(comma separated, optional)</small></span>
+        <input class="input" id="acc-aliases" value="${esc((acc.aliases || []).join(', '))}" placeholder="e.g. int, hq"></label>
+      ${!isNew && count ? `<p class="help__meta">${count} task${count > 1 ? 's' : ''} use this account. Deleting moves them to “No account”.</p>` : ''}
+    </div>
+    <footer class="modal__foot">
+      ${isNew ? '' : `<button class="btn btn--ghost danger" data-action="delete-account" data-id="${esc(acc.id)}">Delete</button>`}
+      <div class="modal__foot-right">
+        <button class="btn btn--ghost" data-action="modal-close">Cancel</button>
+        <button class="btn btn--primary" data-action="save-account">${isNew ? 'Add' : 'Save'}</button>
+      </div>
+    </footer>
+  </div>`;
+}
+
+export function importPreviewModalHTML(parse, accounts) {
+  const { headers, rows } = parse;
+  const hasAcctCol = headers.some((h) => /^(account|retailer|customer|channel)$/i.test(String(h).replace(/\s+/g, '')));
+  const opt = (v, l, sel) => `<option value="${esc(v)}" ${sel ? 'selected' : ''}>${esc(l)}</option>`;
+  const head = headers.map((h) => `<th>${esc(h)}</th>`).join('');
+  const body = rows.slice(0, 5).map((r) => `<tr>${headers.map((_, i) => `<td>${esc(r[i] ?? '')}</td>`).join('')}</tr>`).join('');
+  return `<div class="modal modal--wide" role="dialog" aria-modal="true" aria-label="Import items">
+    <header class="modal__head"><h2>Import items</h2>
+      <button class="icon-btn" data-action="modal-close" aria-label="Close">${iconX()}</button></header>
+    <div class="modal__body">
+      <p class="view-sub">${rows.length} row${rows.length !== 1 ? 's' : ''} found. Review and import.</p>
+      <label class="field"><span class="field__label">Assign these items to</span>
+        <select class="input" id="import-account">
+          ${opt('__column__', hasAcctCol ? 'Use the “Account” column' : 'Account column (none detected)', hasAcctCol)}
+          ${accounts.map((a) => opt(a.id, a.name, false)).join('')}
+          ${opt('', 'No account', !hasAcctCol)}
+        </select></label>
+      <div class="import-preview"><table class="import-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>
+      <p class="help__meta">Recognized columns: <strong>Title</strong> (required), Account, Due, Priority (P1–P4), Category, Tags, Notes, Recurrence, Link. Other columns are ignored. Rows without a title are skipped.</p>
+    </div>
+    <footer class="modal__foot"><div class="modal__foot-right">
+      <button class="btn btn--ghost" data-action="modal-close">Cancel</button>
+      <button class="btn btn--primary" data-action="import-confirm">Import ${rows.length} item${rows.length !== 1 ? 's' : ''}</button>
+    </div></footer>
+  </div>`;
+}
+
 // ---------- account ----------
 function renderAccount(ctx, id) {
   const a = getAccount(id);
@@ -343,6 +443,7 @@ function renderAccount(ctx, id) {
     <div class="acct-head"><span class="acct-dot acct-dot--lg" style="--c:${esc(a.color)}"></span>
       <div><h1 class="view-title">${esc(a.name)}</h1>
       <p class="view-sub">${stats.open} open · ${stats.overdue} overdue · ${stats.dueThisWeek} due this week</p></div></div>
+    <button class="btn btn--ghost" data-action="edit-account" data-id="${esc(a.id)}">${iconEdit()} Edit</button>
   </div>`;
   const body = tasks.length
     ? `<div class="task-list">${tasks.map((t) => taskCard(t, ctx.today)).join('')}</div>`
@@ -378,6 +479,7 @@ function renderDashboard(ctx) {
           </div>
         </button>`;
       }).join('')}
+      <button class="acct-card acct-card--add" data-action="add-account"><span>${iconPlus()} Add account</span></button>
     </div>`;
 
   const upNext = activeTasks().filter((t) => t.due && t.due <= addDays(today, 7)).sort(smartSort).slice(0, 8);
@@ -427,7 +529,8 @@ export function renderSidebar(ctx) {
       ${link('templates', 'Templates', iconLayers())}
       ${link('completed', 'Completed', iconCheck(), null)}
     </nav>
-    <div class="nav__section-title">Accounts</div>
+    <div class="nav__section-title"><span>Accounts</span>
+      <button class="nav__addbtn" data-action="add-account" title="Add account" aria-label="Add account">${iconPlus()}</button></div>
     <nav class="nav">
       ${getAccounts().map((a) => {
         const s = accountStats(a.id, ctx.today);
@@ -439,6 +542,7 @@ export function renderSidebar(ctx) {
     </nav>
     <div class="nav__spacer"></div>
     <nav class="nav nav--footer">
+      <a class="nav__link ${ctx.route[0] === 'manage' ? 'active' : ''}" href="#/manage" data-nav>${iconSliders()}<span class="nav__label">Manage accounts</span></a>
       <button class="nav__link" data-action="export">${iconDownload()}<span class="nav__label">Export backup</span></button>
       <button class="nav__link" data-action="import">${iconUpload()}<span class="nav__label">Import</span></button>
       <button class="nav__link" data-action="open-settings">${iconGear()}<span class="nav__label">Settings &amp; help</span></button>
@@ -645,3 +749,4 @@ function iconLayers() { return svg('<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M
 function iconBox() { return svg('<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>'); }
 function iconTag() { return svg('<path d="M3 11l8-8 9 9-8 8z"/><circle cx="8" cy="8" r="1.4"/>'); }
 function iconChart() { return svg('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'); }
+function iconSliders() { return svg('<path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'); }
