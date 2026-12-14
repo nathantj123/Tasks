@@ -1,14 +1,950 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
   <channel>
-    <title>No Agenda 2020</title>
+    <title>No Agenda 2020-2021</title>
     <link>https://noagendashow.net</link>
-    <description>Personal archive feed of No Agenda episodes 1204-1308 (all of 2020), by Adam Curry and John C. Dvorak. Audio served from the show's own servers. Support the show at https://noagendashow.net</description>
+    <description>Personal archive feed of No Agenda episodes 1204-1412 (all of 2020 and 2021), by Adam Curry and John C. Dvorak. Audio served from the show's own servers. Support the show at https://noagendashow.net</description>
     <language>en-us</language>
     <itunes:author>Adam Curry &amp; John C. Dvorak</itunes:author>
     <itunes:type>serial</itunes:type>
     <itunes:explicit>true</itunes:explicit>
     <itunes:block>Yes</itunes:block>
+    <item>
+      <title>1412: Oil Ball Panic</title>
+      <itunes:episode>1412</itunes:episode>
+      <pubDate>Thu, 30 Dec 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1412</guid>
+      <link>https://noagendashow.net/listen/1412</link>
+      <description>No Agenda episode 1412, "Oil Ball Panic". Shownotes and transcript: https://noagendashow.net/listen/1412</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1412-2021-12-30-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1411: Norgay</title>
+      <itunes:episode>1411</itunes:episode>
+      <pubDate>Sun, 26 Dec 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1411</guid>
+      <link>https://noagendashow.net/listen/1411</link>
+      <description>No Agenda episode 1411, "Norgay". Shownotes and transcript: https://noagendashow.net/listen/1411</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1411-2021-12-26-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1410: Spock Tiled</title>
+      <itunes:episode>1410</itunes:episode>
+      <pubDate>Thu, 23 Dec 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1410</guid>
+      <link>https://noagendashow.net/listen/1410</link>
+      <description>No Agenda episode 1410, "Spock Tiled". Shownotes and transcript: https://noagendashow.net/listen/1410</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1410-2021-12-23-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1409: Viral Blizzard</title>
+      <itunes:episode>1409</itunes:episode>
+      <pubDate>Sun, 19 Dec 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1409</guid>
+      <link>https://noagendashow.net/listen/1409</link>
+      <description>No Agenda episode 1409, "Viral Blizzard". Shownotes and transcript: https://noagendashow.net/listen/1409</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1409-2021-12-19-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1408: Booster Blitz</title>
+      <itunes:episode>1408</itunes:episode>
+      <pubDate>Thu, 16 Dec 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1408</guid>
+      <link>https://noagendashow.net/listen/1408</link>
+      <description>No Agenda episode 1408, "Booster Blitz". Shownotes and transcript: https://noagendashow.net/listen/1408</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1408-2021-12-16-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1407: Gob of Goo</title>
+      <itunes:episode>1407</itunes:episode>
+      <pubDate>Sun, 12 Dec 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1407</guid>
+      <link>https://noagendashow.net/listen/1407</link>
+      <description>No Agenda episode 1407, "Gob of Goo". Shownotes and transcript: https://noagendashow.net/listen/1407</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1407-2021-12-12-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1406: Birthing Comrade</title>
+      <itunes:episode>1406</itunes:episode>
+      <pubDate>Thu, 09 Dec 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1406</guid>
+      <link>https://noagendashow.net/listen/1406</link>
+      <description>No Agenda episode 1406, "Birthing Comrade". Shownotes and transcript: https://noagendashow.net/listen/1406</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1406-2021-12-09-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1405: No Shields, No Deals</title>
+      <itunes:episode>1405</itunes:episode>
+      <pubDate>Sun, 05 Dec 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1405</guid>
+      <link>https://noagendashow.net/listen/1405</link>
+      <description>No Agenda episode 1405, "No Shields, No Deals". Shownotes and transcript: https://noagendashow.net/listen/1405</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1405-2021-12-05-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1404: Flub Meister</title>
+      <itunes:episode>1404</itunes:episode>
+      <pubDate>Thu, 02 Dec 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1404</guid>
+      <link>https://noagendashow.net/listen/1404</link>
+      <description>No Agenda episode 1404, "Flub Meister". Shownotes and transcript: https://noagendashow.net/listen/1404</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1404-2021-12-02-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1403: In Silico</title>
+      <itunes:episode>1403</itunes:episode>
+      <pubDate>Sun, 28 Nov 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1403</guid>
+      <link>https://noagendashow.net/listen/1403</link>
+      <description>No Agenda episode 1403, "In Silico". Shownotes and transcript: https://noagendashow.net/listen/1403</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1403-2021-11-28-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1402: Sour Crude</title>
+      <itunes:episode>1402</itunes:episode>
+      <pubDate>Thu, 25 Nov 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1402</guid>
+      <link>https://noagendashow.net/listen/1402</link>
+      <description>No Agenda episode 1402, "Sour Crude". Shownotes and transcript: https://noagendashow.net/listen/1402</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1402-2021-11-25-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1401: Boost or Baste</title>
+      <itunes:episode>1401</itunes:episode>
+      <pubDate>Sun, 21 Nov 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1401</guid>
+      <link>https://noagendashow.net/listen/1401</link>
+      <description>No Agenda episode 1401, "Boost or Baste". Shownotes and transcript: https://noagendashow.net/listen/1401</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1401-2021-11-21-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1400: The Learning Curve</title>
+      <itunes:episode>1400</itunes:episode>
+      <pubDate>Thu, 18 Nov 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1400</guid>
+      <link>https://noagendashow.net/listen/1400</link>
+      <description>No Agenda episode 1400, "The Learning Curve". Shownotes and transcript: https://noagendashow.net/listen/1400</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1400-2021-11-18-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1399: Noodle Mensch</title>
+      <itunes:episode>1399</itunes:episode>
+      <pubDate>Sun, 14 Nov 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1399</guid>
+      <link>https://noagendashow.net/listen/1399</link>
+      <description>No Agenda episode 1399, "Noodle Mensch". Shownotes and transcript: https://noagendashow.net/listen/1399</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1399-2021-11-14-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1398: Gender Justice</title>
+      <itunes:episode>1398</itunes:episode>
+      <pubDate>Thu, 11 Nov 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1398</guid>
+      <link>https://noagendashow.net/listen/1398</link>
+      <description>No Agenda episode 1398, "Gender Justice". Shownotes and transcript: https://noagendashow.net/listen/1398</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1398-2021-11-11-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1397: ok zoomer</title>
+      <itunes:episode>1397</itunes:episode>
+      <pubDate>Sun, 07 Nov 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1397</guid>
+      <link>https://noagendashow.net/listen/1397</link>
+      <description>No Agenda episode 1397, "ok zoomer". Shownotes and transcript: https://noagendashow.net/listen/1397</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1397-2021-11-07-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1396: Flu Tsunami</title>
+      <itunes:episode>1396</itunes:episode>
+      <pubDate>Thu, 04 Nov 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1396</guid>
+      <link>https://noagendashow.net/listen/1396</link>
+      <description>No Agenda episode 1396, "Flu Tsunami". Shownotes and transcript: https://noagendashow.net/listen/1396</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1396-2021-11-04-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1395: Inflation Demon</title>
+      <itunes:episode>1395</itunes:episode>
+      <pubDate>Sun, 31 Oct 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1395</guid>
+      <link>https://noagendashow.net/listen/1395</link>
+      <description>No Agenda episode 1395, "Inflation Demon". Shownotes and transcript: https://noagendashow.net/listen/1395</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1395-2021-10-31-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1394: Re-wilding</title>
+      <itunes:episode>1394</itunes:episode>
+      <pubDate>Thu, 28 Oct 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1394</guid>
+      <link>https://noagendashow.net/listen/1394</link>
+      <description>No Agenda episode 1394, "Re-wilding". Shownotes and transcript: https://noagendashow.net/listen/1394</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1394-2021-10-28-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1393: Space Wake</title>
+      <itunes:episode>1393</itunes:episode>
+      <pubDate>Sun, 24 Oct 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1393</guid>
+      <link>https://noagendashow.net/listen/1393</link>
+      <description>No Agenda episode 1393, "Space Wake". Shownotes and transcript: https://noagendashow.net/listen/1393</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1393-2021-10-24-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1392: TRANSNOODLE</title>
+      <itunes:episode>1392</itunes:episode>
+      <pubDate>Thu, 21 Oct 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1392</guid>
+      <link>https://noagendashow.net/listen/1392</link>
+      <description>No Agenda episode 1392, "TRANSNOODLE". Shownotes and transcript: https://noagendashow.net/listen/1392</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1392-2021-10-21-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1391: Clown World</title>
+      <itunes:episode>1391</itunes:episode>
+      <pubDate>Sun, 17 Oct 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1391</guid>
+      <link>https://noagendashow.net/listen/1391</link>
+      <description>No Agenda episode 1391, "Clown World". Shownotes and transcript: https://noagendashow.net/listen/1391</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1391-2021-10-17-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1390: No Hugs For You!</title>
+      <itunes:episode>1390</itunes:episode>
+      <pubDate>Thu, 14 Oct 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1390</guid>
+      <link>https://noagendashow.net/listen/1390</link>
+      <description>No Agenda episode 1390, "No Hugs For You!". Shownotes and transcript: https://noagendashow.net/listen/1390</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1390-2021-10-14-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1389: Wigglesworth</title>
+      <itunes:episode>1389</itunes:episode>
+      <pubDate>Sun, 10 Oct 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1389</guid>
+      <link>https://noagendashow.net/listen/1389</link>
+      <description>No Agenda episode 1389, "Wigglesworth". Shownotes and transcript: https://noagendashow.net/listen/1389</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1389-2021-10-10-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1388: Sandwich Generation</title>
+      <itunes:episode>1388</itunes:episode>
+      <pubDate>Thu, 07 Oct 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1388</guid>
+      <link>https://noagendashow.net/listen/1388</link>
+      <description>No Agenda episode 1388, "Sandwich Generation". Shownotes and transcript: https://noagendashow.net/listen/1388</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1388-2021-10-07-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1387: Clippers 'n Whittlers</title>
+      <itunes:episode>1387</itunes:episode>
+      <pubDate>Sun, 03 Oct 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1387</guid>
+      <link>https://noagendashow.net/listen/1387</link>
+      <description>No Agenda episode 1387, "Clippers 'n Whittlers". Shownotes and transcript: https://noagendashow.net/listen/1387</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1387-2021-10-03-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1386: Frakenjab</title>
+      <itunes:episode>1386</itunes:episode>
+      <pubDate>Thu, 30 Sep 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1386</guid>
+      <link>https://noagendashow.net/listen/1386</link>
+      <description>No Agenda episode 1386, "Frakenjab". Shownotes and transcript: https://noagendashow.net/listen/1386</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1386-2021-09-30-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1385: Flu Zone</title>
+      <itunes:episode>1385</itunes:episode>
+      <pubDate>Sun, 26 Sep 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1385</guid>
+      <link>https://noagendashow.net/listen/1385</link>
+      <description>No Agenda episode 1385, "Flu Zone". Shownotes and transcript: https://noagendashow.net/listen/1385</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1385-2021-09-26-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1384: Code Red</title>
+      <itunes:episode>1384</itunes:episode>
+      <pubDate>Thu, 23 Sep 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1384</guid>
+      <link>https://noagendashow.net/listen/1384</link>
+      <description>No Agenda episode 1384, "Code Red". Shownotes and transcript: https://noagendashow.net/listen/1384</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1384-2021-09-23-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1383: Spook Nation</title>
+      <itunes:episode>1383</itunes:episode>
+      <pubDate>Sun, 19 Sep 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1383</guid>
+      <link>https://noagendashow.net/listen/1383</link>
+      <description>No Agenda episode 1383, "Spook Nation". Shownotes and transcript: https://noagendashow.net/listen/1383</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1383-2021-09-19-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1382: super-mutation</title>
+      <itunes:episode>1382</itunes:episode>
+      <pubDate>Thu, 16 Sep 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1382</guid>
+      <link>https://noagendashow.net/listen/1382</link>
+      <description>No Agenda episode 1382, "super-mutation". Shownotes and transcript: https://noagendashow.net/listen/1382</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1382-2021-09-16-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1381: Stink Minority</title>
+      <itunes:episode>1381</itunes:episode>
+      <pubDate>Sun, 12 Sep 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1381</guid>
+      <link>https://noagendashow.net/listen/1381</link>
+      <description>No Agenda episode 1381, "Stink Minority". Shownotes and transcript: https://noagendashow.net/listen/1381</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1381-2021-09-12-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1380: TransMoney</title>
+      <itunes:episode>1380</itunes:episode>
+      <pubDate>Thu, 09 Sep 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1380</guid>
+      <link>https://noagendashow.net/listen/1380</link>
+      <description>No Agenda episode 1380, "TransMoney". Shownotes and transcript: https://noagendashow.net/listen/1380</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1380-2021-09-09-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1379: Afghaniscam</title>
+      <itunes:episode>1379</itunes:episode>
+      <pubDate>Sun, 05 Sep 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1379</guid>
+      <link>https://noagendashow.net/listen/1379</link>
+      <description>No Agenda episode 1379, "Afghaniscam". Shownotes and transcript: https://noagendashow.net/listen/1379</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1379-2021-09-05-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1378: Yer Boy Amy</title>
+      <itunes:episode>1378</itunes:episode>
+      <pubDate>Thu, 02 Sep 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1378</guid>
+      <link>https://noagendashow.net/listen/1378</link>
+      <description>No Agenda episode 1378, "Yer Boy Amy". Shownotes and transcript: https://noagendashow.net/listen/1378</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1378-2021-09-02-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1377: R9X</title>
+      <itunes:episode>1377</itunes:episode>
+      <pubDate>Sun, 29 Aug 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1377</guid>
+      <link>https://noagendashow.net/listen/1377</link>
+      <description>No Agenda episode 1377, "R9X". Shownotes and transcript: https://noagendashow.net/listen/1377</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1377-2021-08-29-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1376: Dead Puppies</title>
+      <itunes:episode>1376</itunes:episode>
+      <pubDate>Thu, 26 Aug 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1376</guid>
+      <link>https://noagendashow.net/listen/1376</link>
+      <description>No Agenda episode 1376, "Dead Puppies". Shownotes and transcript: https://noagendashow.net/listen/1376</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1376-2021-08-26-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1375: At This Hour</title>
+      <itunes:episode>1375</itunes:episode>
+      <pubDate>Sun, 22 Aug 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1375</guid>
+      <link>https://noagendashow.net/listen/1375</link>
+      <description>No Agenda episode 1375, "At This Hour". Shownotes and transcript: https://noagendashow.net/listen/1375</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1375-2021-08-22-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1374: Shetard</title>
+      <itunes:episode>1374</itunes:episode>
+      <pubDate>Thu, 19 Aug 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1374</guid>
+      <link>https://noagendashow.net/listen/1374</link>
+      <description>No Agenda episode 1374, "Shetard". Shownotes and transcript: https://noagendashow.net/listen/1374</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1374-2021-08-19-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1373: Mass Formation</title>
+      <itunes:episode>1373</itunes:episode>
+      <pubDate>Sun, 15 Aug 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1373</guid>
+      <link>https://noagendashow.net/listen/1373</link>
+      <description>No Agenda episode 1373, "Mass Formation". Shownotes and transcript: https://noagendashow.net/listen/1373</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1373-2021-08-15-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1372: Grope Line</title>
+      <itunes:episode>1372</itunes:episode>
+      <pubDate>Thu, 12 Aug 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1372</guid>
+      <link>https://noagendashow.net/listen/1372</link>
+      <description>No Agenda episode 1372, "Grope Line". Shownotes and transcript: https://noagendashow.net/listen/1372</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1372-2021-08-12-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1371: Bald Nancy</title>
+      <itunes:episode>1371</itunes:episode>
+      <pubDate>Sun, 08 Aug 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1371</guid>
+      <link>https://noagendashow.net/listen/1371</link>
+      <description>No Agenda episode 1371, "Bald Nancy". Shownotes and transcript: https://noagendashow.net/listen/1371</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1371-2021-08-08-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1370: Jab Click Share</title>
+      <itunes:episode>1370</itunes:episode>
+      <pubDate>Thu, 05 Aug 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1370</guid>
+      <link>https://noagendashow.net/listen/1370</link>
+      <description>No Agenda episode 1370, "Jab Click Share". Shownotes and transcript: https://noagendashow.net/listen/1370</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1370-2021-08-05-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1369: COVID Roulette</title>
+      <itunes:episode>1369</itunes:episode>
+      <pubDate>Sun, 01 Aug 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1369</guid>
+      <link>https://noagendashow.net/listen/1369</link>
+      <description>No Agenda episode 1369, "COVID Roulette". Shownotes and transcript: https://noagendashow.net/listen/1369</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1369-2021-08-01-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1368: Heat Map</title>
+      <itunes:episode>1368</itunes:episode>
+      <pubDate>Thu, 29 Jul 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1368</guid>
+      <link>https://noagendashow.net/listen/1368</link>
+      <description>No Agenda episode 1368, "Heat Map". Shownotes and transcript: https://noagendashow.net/listen/1368</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1368-2021-07-29-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1367: Immunity Debt</title>
+      <itunes:episode>1367</itunes:episode>
+      <pubDate>Sun, 25 Jul 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1367</guid>
+      <link>https://noagendashow.net/listen/1367</link>
+      <description>No Agenda episode 1367, "Immunity Debt". Shownotes and transcript: https://noagendashow.net/listen/1367</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1367-2021-07-25-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1366: Pingdemic</title>
+      <itunes:episode>1366</itunes:episode>
+      <pubDate>Thu, 22 Jul 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1366</guid>
+      <link>https://noagendashow.net/listen/1366</link>
+      <description>No Agenda episode 1366, "Pingdemic". Shownotes and transcript: https://noagendashow.net/listen/1366</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1366-2021-07-22-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1365: Vaccine Poverty</title>
+      <itunes:episode>1365</itunes:episode>
+      <pubDate>Sun, 18 Jul 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1365</guid>
+      <link>https://noagendashow.net/listen/1365</link>
+      <description>No Agenda episode 1365, "Vaccine Poverty". Shownotes and transcript: https://noagendashow.net/listen/1365</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1365-2021-07-18-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1364: Freedom Phoney</title>
+      <itunes:episode>1364</itunes:episode>
+      <pubDate>Thu, 15 Jul 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1364</guid>
+      <link>https://noagendashow.net/listen/1364</link>
+      <description>No Agenda episode 1364, "Freedom Phoney". Shownotes and transcript: https://noagendashow.net/listen/1364</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1364-2021-07-15-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1363: Attribution Science</title>
+      <itunes:episode>1363</itunes:episode>
+      <pubDate>Sun, 11 Jul 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1363</guid>
+      <link>https://noagendashow.net/listen/1363</link>
+      <description>No Agenda episode 1363, "Attribution Science". Shownotes and transcript: https://noagendashow.net/listen/1363</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1363-2021-07-11-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1362: Shot to Win</title>
+      <itunes:episode>1362</itunes:episode>
+      <pubDate>Thu, 08 Jul 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1362</guid>
+      <link>https://noagendashow.net/listen/1362</link>
+      <description>No Agenda episode 1362, "Shot to Win". Shownotes and transcript: https://noagendashow.net/listen/1362</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1362-2021-07-08-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1361: Variant Factories</title>
+      <itunes:episode>1361</itunes:episode>
+      <pubDate>Sun, 04 Jul 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1361</guid>
+      <link>https://noagendashow.net/listen/1361</link>
+      <description>No Agenda episode 1361, "Variant Factories". Shownotes and transcript: https://noagendashow.net/listen/1361</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1361-2021-07-04-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1360: Magnetofection</title>
+      <itunes:episode>1360</itunes:episode>
+      <pubDate>Thu, 01 Jul 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1360</guid>
+      <link>https://noagendashow.net/listen/1360</link>
+      <description>No Agenda episode 1360, "Magnetofection". Shownotes and transcript: https://noagendashow.net/listen/1360</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1360-2021-07-01-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1359: Sheep Dipping</title>
+      <itunes:episode>1359</itunes:episode>
+      <pubDate>Sun, 27 Jun 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1359</guid>
+      <link>https://noagendashow.net/listen/1359</link>
+      <description>No Agenda episode 1359, "Sheep Dipping". Shownotes and transcript: https://noagendashow.net/listen/1359</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1359-2021-06-27-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1358: Media Liescape</title>
+      <itunes:episode>1358</itunes:episode>
+      <pubDate>Thu, 24 Jun 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1358</guid>
+      <link>https://noagendashow.net/listen/1358</link>
+      <description>No Agenda episode 1358, "Media Liescape". Shownotes and transcript: https://noagendashow.net/listen/1358</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1358-2021-06-24-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1357: Quantum Supremacy</title>
+      <itunes:episode>1357</itunes:episode>
+      <pubDate>Sun, 20 Jun 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1357</guid>
+      <link>https://noagendashow.net/listen/1357</link>
+      <description>No Agenda episode 1357, "Quantum Supremacy". Shownotes and transcript: https://noagendashow.net/listen/1357</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1357-2021-06-20-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1356: Chest Feeding</title>
+      <itunes:episode>1356</itunes:episode>
+      <pubDate>Thu, 17 Jun 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1356</guid>
+      <link>https://noagendashow.net/listen/1356</link>
+      <description>No Agenda episode 1356, "Chest Feeding". Shownotes and transcript: https://noagendashow.net/listen/1356</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1356-2021-06-17-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1355: Stilts and Steroids</title>
+      <itunes:episode>1355</itunes:episode>
+      <pubDate>Sun, 13 Jun 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1355</guid>
+      <link>https://noagendashow.net/listen/1355</link>
+      <description>No Agenda episode 1355, "Stilts and Steroids". Shownotes and transcript: https://noagendashow.net/listen/1355</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1355-2021-06-13-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1354: FAQs 4 Hacks</title>
+      <itunes:episode>1354</itunes:episode>
+      <pubDate>Thu, 10 Jun 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1354</guid>
+      <link>https://noagendashow.net/listen/1354</link>
+      <description>No Agenda episode 1354, "FAQs 4 Hacks". Shownotes and transcript: https://noagendashow.net/listen/1354</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1354-2021-06-10-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1353: Lousy Hummus</title>
+      <itunes:episode>1353</itunes:episode>
+      <pubDate>Sun, 06 Jun 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1353</guid>
+      <link>https://noagendashow.net/listen/1353</link>
+      <description>No Agenda episode 1353, "Lousy Hummus". Shownotes and transcript: https://noagendashow.net/listen/1353</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1353-2021-06-06-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1352: Race Norming</title>
+      <itunes:episode>1352</itunes:episode>
+      <pubDate>Thu, 03 Jun 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1352</guid>
+      <link>https://noagendashow.net/listen/1352</link>
+      <description>No Agenda episode 1352, "Race Norming". Shownotes and transcript: https://noagendashow.net/listen/1352</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1352-2021-06-03-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1351: Bug Appetit!</title>
+      <itunes:episode>1351</itunes:episode>
+      <pubDate>Sun, 30 May 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1351</guid>
+      <link>https://noagendashow.net/listen/1351</link>
+      <description>No Agenda episode 1351, "Bug Appetit!". Shownotes and transcript: https://noagendashow.net/listen/1351</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1351-2021-05-30-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1350: Ask China!</title>
+      <itunes:episode>1350</itunes:episode>
+      <pubDate>Thu, 27 May 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1350</guid>
+      <link>https://noagendashow.net/listen/1350</link>
+      <description>No Agenda episode 1350, "Ask China!". Shownotes and transcript: https://noagendashow.net/listen/1350</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1350-2021-05-27-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1349: Wappie</title>
+      <itunes:episode>1349</itunes:episode>
+      <pubDate>Sun, 23 May 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1349</guid>
+      <link>https://noagendashow.net/listen/1349</link>
+      <description>No Agenda episode 1349, "Wappie". Shownotes and transcript: https://noagendashow.net/listen/1349</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1349-2021-05-23-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1348: Belching Freon</title>
+      <itunes:episode>1348</itunes:episode>
+      <pubDate>Thu, 20 May 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1348</guid>
+      <link>https://noagendashow.net/listen/1348</link>
+      <description>No Agenda episode 1348, "Belching Freon". Shownotes and transcript: https://noagendashow.net/listen/1348</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1348-2021-05-20-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1347: Big Caffeine</title>
+      <itunes:episode>1347</itunes:episode>
+      <pubDate>Sun, 16 May 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1347</guid>
+      <link>https://noagendashow.net/listen/1347</link>
+      <description>No Agenda episode 1347, "Big Caffeine". Shownotes and transcript: https://noagendashow.net/listen/1347</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1347-2021-05-16-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1346: Maxinated</title>
+      <itunes:episode>1346</itunes:episode>
+      <pubDate>Thu, 13 May 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1346</guid>
+      <link>https://noagendashow.net/listen/1346</link>
+      <description>No Agenda episode 1346, "Maxinated". Shownotes and transcript: https://noagendashow.net/listen/1346</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1346-2021-05-13-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1345: Peak Woke</title>
+      <itunes:episode>1345</itunes:episode>
+      <pubDate>Sun, 09 May 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1345</guid>
+      <link>https://noagendashow.net/listen/1345</link>
+      <description>No Agenda episode 1345, "Peak Woke". Shownotes and transcript: https://noagendashow.net/listen/1345</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1345-2021-05-09-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1344: Jabs for Jesus</title>
+      <itunes:episode>1344</itunes:episode>
+      <pubDate>Thu, 06 May 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1344</guid>
+      <link>https://noagendashow.net/listen/1344</link>
+      <description>No Agenda episode 1344, "Jabs for Jesus". Shownotes and transcript: https://noagendashow.net/listen/1344</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1344-2021-05-06-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1343: McClintock Effect</title>
+      <itunes:episode>1343</itunes:episode>
+      <pubDate>Sun, 02 May 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1343</guid>
+      <link>https://noagendashow.net/listen/1343</link>
+      <description>No Agenda episode 1343, "McClintock Effect". Shownotes and transcript: https://noagendashow.net/listen/1343</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1343-2021-05-02-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1342: Disinfo Dozen</title>
+      <itunes:episode>1342</itunes:episode>
+      <pubDate>Thu, 29 Apr 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1342</guid>
+      <link>https://noagendashow.net/listen/1342</link>
+      <description>No Agenda episode 1342, "Disinfo Dozen". Shownotes and transcript: https://noagendashow.net/listen/1342</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1342-2021-04-29-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1341: Bunny Hugging</title>
+      <itunes:episode>1341</itunes:episode>
+      <pubDate>Sun, 25 Apr 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1341</guid>
+      <link>https://noagendashow.net/listen/1341</link>
+      <description>No Agenda episode 1341, "Bunny Hugging". Shownotes and transcript: https://noagendashow.net/listen/1341</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1341-2021-04-25-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1340: The Poke</title>
+      <itunes:episode>1340</itunes:episode>
+      <pubDate>Thu, 22 Apr 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1340</guid>
+      <link>https://noagendashow.net/listen/1340</link>
+      <description>No Agenda episode 1340, "The Poke". Shownotes and transcript: https://noagendashow.net/listen/1340</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1340-2021-04-22-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1339: Accelerationism</title>
+      <itunes:episode>1339</itunes:episode>
+      <pubDate>Sun, 18 Apr 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1339</guid>
+      <link>https://noagendashow.net/listen/1339</link>
+      <description>No Agenda episode 1339, "Accelerationism". Shownotes and transcript: https://noagendashow.net/listen/1339</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1339-2021-04-18-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1338: Forever Wars</title>
+      <itunes:episode>1338</itunes:episode>
+      <pubDate>Thu, 15 Apr 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1338</guid>
+      <link>https://noagendashow.net/listen/1338</link>
+      <description>No Agenda episode 1338, "Forever Wars". Shownotes and transcript: https://noagendashow.net/listen/1338</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1338-2021-04-15-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1337: Adam's Storytime</title>
+      <itunes:episode>1337</itunes:episode>
+      <pubDate>Sun, 11 Apr 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1337</guid>
+      <link>https://noagendashow.net/listen/1337</link>
+      <description>No Agenda episode 1337, "Adam's Storytime". Shownotes and transcript: https://noagendashow.net/listen/1337</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1337-2021-04-11-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1336: Climate Crisis Special</title>
+      <itunes:episode>1336</itunes:episode>
+      <pubDate>Thu, 08 Apr 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1336</guid>
+      <link>https://noagendashow.net/listen/1336</link>
+      <description>No Agenda episode 1336, "Climate Crisis Special". Shownotes and transcript: https://noagendashow.net/listen/1336</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1336-2021-04-08-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1335: Easter Special</title>
+      <itunes:episode>1335</itunes:episode>
+      <pubDate>Sun, 04 Apr 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1335</guid>
+      <link>https://noagendashow.net/listen/1335</link>
+      <description>No Agenda episode 1335, "Easter Special". Shownotes and transcript: https://noagendashow.net/listen/1335</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1335-2021-04-04-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1334: Kackling Kamala</title>
+      <itunes:episode>1334</itunes:episode>
+      <pubDate>Thu, 01 Apr 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1334</guid>
+      <link>https://noagendashow.net/listen/1334</link>
+      <description>No Agenda episode 1334, "Kackling Kamala". Shownotes and transcript: https://noagendashow.net/listen/1334</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1334-2021-04-01-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1333: Vaxxhole</title>
+      <itunes:episode>1333</itunes:episode>
+      <pubDate>Sun, 28 Mar 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1333</guid>
+      <link>https://noagendashow.net/listen/1333</link>
+      <description>No Agenda episode 1333, "Vaxxhole". Shownotes and transcript: https://noagendashow.net/listen/1333</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1333-2021-03-28-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1332: Spookberg</title>
+      <itunes:episode>1332</itunes:episode>
+      <pubDate>Thu, 25 Mar 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1332</guid>
+      <link>https://noagendashow.net/listen/1332</link>
+      <description>No Agenda episode 1332, "Spookberg". Shownotes and transcript: https://noagendashow.net/listen/1332</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1332-2021-03-25-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1331: Brood X</title>
+      <itunes:episode>1331</itunes:episode>
+      <pubDate>Sun, 21 Mar 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1331</guid>
+      <link>https://noagendashow.net/listen/1331</link>
+      <description>No Agenda episode 1331, "Brood X". Shownotes and transcript: https://noagendashow.net/listen/1331</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1331-2021-03-21-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1330: Cattle-lyst Converter</title>
+      <itunes:episode>1330</itunes:episode>
+      <pubDate>Thu, 18 Mar 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1330</guid>
+      <link>https://noagendashow.net/listen/1330</link>
+      <description>No Agenda episode 1330, "Cattle-lyst Converter". Shownotes and transcript: https://noagendashow.net/listen/1330</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1330-2021-03-18-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1329: Boba Liberals</title>
+      <itunes:episode>1329</itunes:episode>
+      <pubDate>Sun, 14 Mar 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1329</guid>
+      <link>https://noagendashow.net/listen/1329</link>
+      <description>No Agenda episode 1329, "Boba Liberals". Shownotes and transcript: https://noagendashow.net/listen/1329</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1329-2021-03-14-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1328: White Adjacent</title>
+      <itunes:episode>1328</itunes:episode>
+      <pubDate>Thu, 11 Mar 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1328</guid>
+      <link>https://noagendashow.net/listen/1328</link>
+      <description>No Agenda episode 1328, "White Adjacent". Shownotes and transcript: https://noagendashow.net/listen/1328</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1328-2021-03-11-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1327: China Chopper</title>
+      <itunes:episode>1327</itunes:episode>
+      <pubDate>Sun, 07 Mar 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1327</guid>
+      <link>https://noagendashow.net/listen/1327</link>
+      <description>No Agenda episode 1327, "China Chopper". Shownotes and transcript: https://noagendashow.net/listen/1327</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1327-2021-03-07-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1326: Freedom Bracelet</title>
+      <itunes:episode>1326</itunes:episode>
+      <pubDate>Thu, 04 Mar 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1326</guid>
+      <link>https://noagendashow.net/listen/1326</link>
+      <description>No Agenda episode 1326, "Freedom Bracelet". Shownotes and transcript: https://noagendashow.net/listen/1326</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1326-2021-03-04-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1325: Leapicide</title>
+      <itunes:episode>1325</itunes:episode>
+      <pubDate>Sun, 28 Feb 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1325</guid>
+      <link>https://noagendashow.net/listen/1325</link>
+      <description>No Agenda episode 1325, "Leapicide". Shownotes and transcript: https://noagendashow.net/listen/1325</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1325-2021-02-28-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1324: Yak Yak Vax</title>
+      <itunes:episode>1324</itunes:episode>
+      <pubDate>Thu, 25 Feb 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1324</guid>
+      <link>https://noagendashow.net/listen/1324</link>
+      <description>No Agenda episode 1324, "Yak Yak Vax". Shownotes and transcript: https://noagendashow.net/listen/1324</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1324-2021-02-25-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1323: Bidenista</title>
+      <itunes:episode>1323</itunes:episode>
+      <pubDate>Sun, 21 Feb 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1323</guid>
+      <link>https://noagendashow.net/listen/1323</link>
+      <description>No Agenda episode 1323, "Bidenista". Shownotes and transcript: https://noagendashow.net/listen/1323</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1323-2021-02-21-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1322: Dark Fate</title>
+      <itunes:episode>1322</itunes:episode>
+      <pubDate>Thu, 18 Feb 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1322</guid>
+      <link>https://noagendashow.net/listen/1322</link>
+      <description>No Agenda episode 1322, "Dark Fate". Shownotes and transcript: https://noagendashow.net/listen/1322</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1322-2021-02-18-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1321: Doctored Evidence</title>
+      <itunes:episode>1321</itunes:episode>
+      <pubDate>Sun, 14 Feb 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1321</guid>
+      <link>https://noagendashow.net/listen/1321</link>
+      <description>No Agenda episode 1321, "Doctored Evidence". Shownotes and transcript: https://noagendashow.net/listen/1321</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1321-2021-02-14-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1320: Quarantine Dodgers</title>
+      <itunes:episode>1320</itunes:episode>
+      <pubDate>Thu, 11 Feb 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1320</guid>
+      <link>https://noagendashow.net/listen/1320</link>
+      <description>No Agenda episode 1320, "Quarantine Dodgers". Shownotes and transcript: https://noagendashow.net/listen/1320</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1320-2021-02-11-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1319: Cluster Five</title>
+      <itunes:episode>1319</itunes:episode>
+      <pubDate>Sun, 07 Feb 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1319</guid>
+      <link>https://noagendashow.net/listen/1319</link>
+      <description>No Agenda episode 1319, "Cluster Five". Shownotes and transcript: https://noagendashow.net/listen/1319</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1319-2021-02-07-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1318: Jab and Go</title>
+      <itunes:episode>1318</itunes:episode>
+      <pubDate>Thu, 04 Feb 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1318</guid>
+      <link>https://noagendashow.net/listen/1318</link>
+      <description>No Agenda episode 1318, "Jab and Go". Shownotes and transcript: https://noagendashow.net/listen/1318</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1318-2021-02-04-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1317: Mutants</title>
+      <itunes:episode>1317</itunes:episode>
+      <pubDate>Sun, 31 Jan 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1317</guid>
+      <link>https://noagendashow.net/listen/1317</link>
+      <description>No Agenda episode 1317, "Mutants". Shownotes and transcript: https://noagendashow.net/listen/1317</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1317-2021-01-31-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1316: Mark of the Mask</title>
+      <itunes:episode>1316</itunes:episode>
+      <pubDate>Thu, 28 Jan 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1316</guid>
+      <link>https://noagendashow.net/listen/1316</link>
+      <description>No Agenda episode 1316, "Mark of the Mask". Shownotes and transcript: https://noagendashow.net/listen/1316</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1316-2021-01-28-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1315: Food and Drunk Administration</title>
+      <itunes:episode>1315</itunes:episode>
+      <pubDate>Sun, 24 Jan 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1315</guid>
+      <link>https://noagendashow.net/listen/1315</link>
+      <description>No Agenda episode 1315, "Food and Drunk Administration". Shownotes and transcript: https://noagendashow.net/listen/1315</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1315-2021-01-24-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1314: Gnarler</title>
+      <itunes:episode>1314</itunes:episode>
+      <pubDate>Thu, 21 Jan 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1314</guid>
+      <link>https://noagendashow.net/listen/1314</link>
+      <description>No Agenda episode 1314, "Gnarler". Shownotes and transcript: https://noagendashow.net/listen/1314</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1314-2021-01-21-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1313: Q Victims</title>
+      <itunes:episode>1313</itunes:episode>
+      <pubDate>Sun, 17 Jan 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1313</guid>
+      <link>https://noagendashow.net/listen/1313</link>
+      <description>No Agenda episode 1313, "Q Victims". Shownotes and transcript: https://noagendashow.net/listen/1313</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1313-2021-01-17-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1312: iPhony</title>
+      <itunes:episode>1312</itunes:episode>
+      <pubDate>Thu, 14 Jan 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1312</guid>
+      <link>https://noagendashow.net/listen/1312</link>
+      <description>No Agenda episode 1312, "iPhony". Shownotes and transcript: https://noagendashow.net/listen/1312</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1312-2021-01-14-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1311: Woke Kindergarten</title>
+      <itunes:episode>1311</itunes:episode>
+      <pubDate>Sun, 10 Jan 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1311</guid>
+      <link>https://noagendashow.net/listen/1311</link>
+      <description>No Agenda episode 1311, "Woke Kindergarten". Shownotes and transcript: https://noagendashow.net/listen/1311</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1311-2021-01-10-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1310: Quiet Riot</title>
+      <itunes:episode>1310</itunes:episode>
+      <pubDate>Thu, 07 Jan 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1310</guid>
+      <link>https://noagendashow.net/listen/1310</link>
+      <description>No Agenda episode 1310, "Quiet Riot". Shownotes and transcript: https://noagendashow.net/listen/1310</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1310-2021-01-07-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
+    <item>
+      <title>1309: Vaxsaline</title>
+      <itunes:episode>1309</itunes:episode>
+      <pubDate>Sun, 03 Jan 2021 17:00:00 +0000</pubDate>
+      <guid isPermaLink="false">noagenda-2020-1309</guid>
+      <link>https://noagendashow.net/listen/1309</link>
+      <description>No Agenda episode 1309, "Vaxsaline". Shownotes and transcript: https://noagendashow.net/listen/1309</description>
+      <enclosure url="https://mp3s.nashownotes.com/NA-1309-2021-01-03-Final.mp3" type="audio/mpeg" length="0"/>
+    </item>
     <item>
       <title>1308: Swiss Cheese Model</title>
       <itunes:episode>1308</itunes:episode>
